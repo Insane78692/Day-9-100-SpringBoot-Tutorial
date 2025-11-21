@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean id="myBean" class="org.example.demo.GreetingService" /><!--for demo-->
+
+    <!--for Loose-->
+    <bean id="EmailNotificationService" class="org.example.Loose.EmailNotificationService" />
+    <bean id="PushNotificationService" class="org.example.Loose.PushNotificationService"/>
+
+    <bean id="UserServiceLEmail" class="org.example.Loose.UserServiceL">
+        <property name="notificationService" ref="EmailNotificationService" />
+    </bean>
+    <bean id="UserServiceLSMS" class="org.example.Loose.UserServiceL">
+<!--        <property name="notificationService" ref="PushNotificationService"/> &lt;!&ndash; Setter Bean Inject &ndash;&gt;-->
+        <constructor-arg ref="PushNotificationService"/>
+    </bean>
+</beans>
